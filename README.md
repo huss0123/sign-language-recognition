@@ -1,7 +1,7 @@
 # 🤟 Sign Language Recognition (ASL alphabet)
 
 Deep Learning final project - **Epsilon AI Diploma**
-Main course repo: [PASTE THE LINK OF THE MAIN EPSILON AI REPO HERE](https://github.com/huss0123/sign-language-recognition)
+Main course repo: [GITHUB REPO](https://github.com/huss0123/sign-language-recognition)
 
 ## Problem
 Recognize the ASL alphabet letter (A-Y, without J) from a 28x28 grayscale hand image.
@@ -29,4 +29,4 @@ streamlit run app.py
 ```
 
 ## Live app
-<PASTE [THE STREAMLIT LINK HERE](https://hussein-sign-language-recognition.streamlit.app/)>
+[THE STREAMLIT LINK HERE](https://hussein-sign-language-recognition.streamlit.app/)
