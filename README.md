@@ -29,4 +29,4 @@ streamlit run app.py
 ```
 
 ## Live app
-<PASTE THE STREAMLIT LINK HERE>
+<PASTE [THE STREAMLIT LINK HERE](https://hussein-sign-language-recognition.streamlit.app/)>
