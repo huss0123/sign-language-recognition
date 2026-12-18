@@ -85,7 +85,7 @@ def show_result(model, img, index_to_letter, img_size, autocontrast):
 # Page
 # ---------------------------------------------------------------------------
 st.title("🤟 Sign Language Recognition")
-st.write("Upload or capture a photo of a hand making an **ASL alphabet sign** and the model "
+st.write("Upload a photo of a hand making an **ASL alphabet sign** and the model "
          "will predict the letter. Supported letters: **A-Y without J** (J and Z need motion).")
 
 if not MODEL_PATH.exists() or not LABEL_PATH.exists():
@@ -109,17 +109,12 @@ with st.sidebar:
     st.caption("Model: CNN trained on Sign Language MNIST (28x28 grayscale). "
                "Real photos can be harder than the training images.")
 
-tab_upload, tab_camera, tab_sample = st.tabs(["📁 Upload", "📷 Camera", "🖼️ Try a sample"])
+tab_upload, tab_sample = st.tabs(["📁 Upload", "🖼️ Try a sample"])
 
 with tab_upload:
     uploaded = st.file_uploader("Choose an image", type=["png", "jpg", "jpeg"])
     if uploaded is not None:
         show_result(model, Image.open(uploaded), index_to_letter, img_size, autocontrast)
-
-with tab_camera:
-    photo = st.camera_input("Take a picture of your hand sign")
-    if photo is not None:
-        show_result(model, Image.open(photo), index_to_letter, img_size, autocontrast)
 
 with tab_sample:
     sample_files = sorted(SAMPLES_DIR.glob("*.png")) if SAMPLES_DIR.exists() else []
