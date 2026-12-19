@@ -1,5 +1,5 @@
 """
-Sign Language Recognition - Streamlit app
+ASL Alphabet Recognition - Streamlit application
 Epsilon AI Deep Learning final project
 
 Run locally:   streamlit run app.py
@@ -17,7 +17,7 @@ MODEL_PATH = BASE_DIR / "sign_cnn.keras"
 LABEL_PATH = BASE_DIR / "label_map.json"
 SAMPLES_DIR = BASE_DIR / "sample_images"
 
-st.set_page_config(page_title="Sign Language Recognition", page_icon="🤟", layout="centered")
+st.set_page_config(page_title="ASL Alphabet Recognition", layout="centered")
 
 
 # ---------------------------------------------------------------------------
@@ -67,29 +67,31 @@ def show_result(model, img, index_to_letter, img_size, autocontrast):
 
     col_img, col_res = st.columns(2)
     with col_img:
-        st.image(img, caption="Your image", width="stretch")
+        st.image(img, caption="Input image", width="stretch")
         st.image(model_view.resize((140, 140), Image.NEAREST),
-                 caption="What the model sees (28x28 grayscale)")
+                 caption="Model input (28 x 28 grayscale)")
     with col_res:
-        st.markdown("### Prediction")
+        st.subheader("Prediction")
         st.markdown(f"<h1 style='font-size:90px;margin:0'>{letter}</h1>", unsafe_allow_html=True)
         st.metric("Confidence", f"{prob:.1%}")
         if prob < 0.5:
-            st.warning("The model is not sure. Try a clearer photo: hand centered, "
-                       "plain background, good light.")
-        st.markdown("**Top 3 guesses**")
+            st.warning("Low confidence. For better results, use a photo with the hand centered, "
+                       "a plain background and even lighting.")
+        st.markdown("**Top 3 predictions**")
         st.bar_chart({"Probability": {l: p for l, p in top3}})
 
 
 # ---------------------------------------------------------------------------
 # Page
 # ---------------------------------------------------------------------------
-st.title("🤟 Sign Language Recognition")
-st.write("Upload a photo of a hand making an **ASL alphabet sign** and the model "
-         "will predict the letter. Supported letters: **A-Y without J** (J and Z need motion).")
+st.title("ASL Alphabet Recognition")
+st.write("This application classifies a hand image into a letter of the American Sign Language "
+         "(ASL) alphabet using a convolutional neural network. Supported letters: A to Y, "
+         "excluding J (J and Z require motion and cannot be recognized from a single image).")
 
 if not MODEL_PATH.exists() or not LABEL_PATH.exists():
-    st.error("Model files not found. Put `sign_cnn.keras` and `label_map.json` next to `app.py`.")
+    st.error("Model files not found. Place `sign_cnn.keras` and `label_map.json` in the same "
+             "folder as `app.py`.")
     st.stop()
 
 model = load_model()
@@ -97,19 +99,21 @@ index_to_letter, img_size = load_label_map()
 autocontrast = True  # same as the notebook's default preprocessing
 
 with st.sidebar:
-    st.markdown("**Tips for best results**")
-    st.markdown("- Hand fills most of the picture and is centered\n"
-                "- Plain background and good lighting\n"
-                "- One hand only\n"
-                "- Square photos work best")
-    st.markdown("---")
-    st.caption("Model: CNN trained on Sign Language MNIST (28x28 grayscale). "
-               "Real photos can be harder than the training images.")
+    st.subheader("Image guidelines")
+    st.markdown("- Hand centered and filling most of the frame\n"
+                "- Plain background and even lighting\n"
+                "- One hand per image\n"
+                "- Square images give the best results")
+    st.divider()
+    st.subheader("About the model")
+    st.caption("Convolutional neural network trained on the Sign Language MNIST dataset "
+               "(28 x 28 grayscale images). Accuracy on real-world photos may be lower than "
+               "on the benchmark test set.")
 
-tab_upload, tab_sample = st.tabs(["📁 Upload", "🖼️ Try a sample"])
+tab_upload, tab_sample = st.tabs(["Upload image", "Sample images"])
 
 with tab_upload:
-    uploaded = st.file_uploader("Choose an image", type=["png", "jpg", "jpeg"])
+    uploaded = st.file_uploader("Select an image (PNG or JPG)", type=["png", "jpg", "jpeg"])
     if uploaded is not None:
         show_result(model, Image.open(uploaded), index_to_letter, img_size, autocontrast)
 
@@ -119,7 +123,7 @@ with tab_sample:
         st.info("No sample images found in the `sample_images` folder.")
     else:
         letters = [p.stem for p in sample_files]
-        choice = st.selectbox("Pick a letter (image taken from the test set)", letters)
+        choice = st.selectbox("Select a letter (images are taken from the test set)", letters)
         show_result(model, Image.open(SAMPLES_DIR / f"{choice}.png"),
                     index_to_letter, img_size, autocontrast)
-        st.caption(f"True letter of this sample: **{choice}**")
+        st.caption(f"Ground-truth label of this sample: {choice}")
