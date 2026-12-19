@@ -94,12 +94,9 @@ if not MODEL_PATH.exists() or not LABEL_PATH.exists():
 
 model = load_model()
 index_to_letter, img_size = load_label_map()
+autocontrast = True  # same as the notebook's default preprocessing
 
 with st.sidebar:
-    st.header("Settings")
-    autocontrast = st.checkbox("Auto-adjust contrast", value=True,
-                               help="Stretches the image brightness. Helps with dim photos.")
-    st.markdown("---")
     st.markdown("**Tips for best results**")
     st.markdown("- Hand fills most of the picture and is centered\n"
                 "- Plain background and good lighting\n"
