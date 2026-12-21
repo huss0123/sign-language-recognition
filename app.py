@@ -48,9 +48,8 @@ else:
 
 if file is not None:
     image = Image.open(file)
-    # Samples already look like the training data, so they need no contrast fix.
-    autocontrast = source != "Sample image" and st.checkbox("Improve contrast", value=True)
-    x = preprocess(image, size, autocontrast)
+    # Uploads get automatic contrast; samples already look like the training data.
+    x = preprocess(image, size, autocontrast=source == "Upload")
     probs = model.predict(x, verbose=0)[0]
     top = probs.argsort()[::-1][:3]
 
