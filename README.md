@@ -1,6 +1,6 @@
 # 🤟 Sign Language Recognition (ASL alphabet)
 
-Deep Learning final project - **Epsilon AI Diploma**
+Deep Learning final project - [**Epsilon AI Diploma**](https://epsilonaiglobal.com/)
 Main course repo: [GITHUB REPO](https://github.com/huss0123/sign-language-recognition)
 
 ## Problem
