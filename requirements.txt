@@ -1,6 +1,5 @@
-streamlit>=1.50
-# IMPORTANT: replace with the EXACT version printed at the end of Section 8.2 of the notebook,
-# e.g. tensorflow-cpu==2.19.0  (same version that trained the model = safest)
-tensorflow-cpu==2.21.0
-numpy
-pillow
+tensorflow-cpu==2.22.0
+keras==3.15.1
+numpy==2.4.6
+pillow==13.0.0
+streamlit
