@@ -38,15 +38,13 @@ model, letters, size = load_assets()
 st.title("🤟 Sign Language Recognition")
 st.write("Recognizes static ASL alphabet letters (J and Z need motion, so they are not included).")
 
-source = st.radio("Image source", ["Sample image", "Upload", "Camera"], horizontal=True)
+source = st.radio("Image source", ["Sample image", "Upload"], horizontal=True)
 file = None
 if source == "Sample image":
     samples = sorted((BASE / "sample_images").glob("*.png"))
     file = st.selectbox("Choose a sample", samples, format_func=lambda p: p.stem)
-elif source == "Upload":
-    file = st.file_uploader("Upload a hand photo", type=["png", "jpg", "jpeg"])
 else:
-    file = st.camera_input("Take a photo of your hand")
+    file = st.file_uploader("Upload a hand photo", type=["png", "jpg", "jpeg"])
 
 if file is not None:
     image = Image.open(file)
